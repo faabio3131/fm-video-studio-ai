@@ -1,0 +1,10 @@
+.env
+.env.local
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+__pycache__/
+checkpoint.json
+manifest.json
