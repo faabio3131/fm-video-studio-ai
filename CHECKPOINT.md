@@ -13,6 +13,6 @@
 | G10 Homologação | NÃO PROVADO | Falta vídeo 30s completo p/ aprovação do Fabio |
 
 ## Ketverso T4
-- G03-K CPU: PASS 24/24 (17 regressões legadas + 7 novas), incluindo render real de camadas e FFmpeg com mix SFX/ducking.
-- G03-K GPU: teste real isolado obrigatório; não presumir PASS.
+- G03-K CPU: PASS 25/25 (17 regressões legadas + 8 novas), incluindo render real de camadas e FFmpeg com mix SFX/ducking.
+- G03-K GPU: NÃO APROVADO. Kaggle T4 14,562 GiB, download 19/19 e pipeline carregado; falha no passo 0/12: TypeError: bounded() got an unexpected keyword argument 'query'. Assinatura corrigida em código/notebook e regressão offline adicionada; sessão encerrada. Sem MP4 ou métrica válida, não repetir sem novo GO.
 - G10-K: revisão visual humana e comparação de atuação/consistência pendentes.

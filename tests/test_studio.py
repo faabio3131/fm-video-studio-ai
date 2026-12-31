@@ -141,6 +141,22 @@ class TestKetverso(unittest.TestCase):
         pipe.vae.enable_slicing.assert_called_once()
         self.assertLess(torch.cuda.set_per_process_memory_fraction.call_args.args[0],1.)
         self.assertEqual(frame_spec(4),(64,65))
+    def test_diffusers_keyword_sdpa_compatibility(self):
+        from fm_video_studio.t4 import bounded_attention
+        torch=types.ModuleType("torch"); nn=types.ModuleType("torch.nn")
+        functional=types.ModuleType("torch.nn.functional")
+        attention=types.ModuleType("torch.nn.attention")
+        torch.nn=nn; nn.functional=functional
+        original=Mock(return_value="attention-result")
+        functional.scaled_dot_product_attention=original
+        attention.SDPBackend=Mock(); attention.sdpa_kernel=Mock()
+        q=types.SimpleNamespace(is_cuda=False); k=object(); v=object()
+        fake={"torch":torch,"torch.nn":nn,"torch.nn.functional":functional,"torch.nn.attention":attention}
+        with patch.dict(sys.modules,fake):
+            with bounded_attention():
+                self.assertEqual(functional.scaled_dot_product_attention(query=q,key=k,value=v),"attention-result")
+                original.assert_called_once_with(q,k,v,attn_mask=None,dropout_p=0.0,is_causal=False,scale=None,enable_gqa=False)
+            self.assertIs(functional.scaled_dot_product_attention,original)
     def test_hero_routing_and_resume(self):
         def write(*args,**kw):
             pathlib.Path(args[2]).write_bytes(b"test")

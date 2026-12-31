@@ -48,7 +48,8 @@ def bounded_attention():
     from torch.nn.attention import SDPBackend, sdpa_kernel
     original = F.scaled_dot_product_attention
     stats = {"efficient_calls": 0, "chunked_calls": 0}
-    def bounded(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False, *, scale=None, enable_gqa=False):
+    def bounded(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, *, scale=None, enable_gqa=False):
+        q, k, v = query, key, value
         kw = dict(attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal,
                   scale=scale, enable_gqa=enable_gqa)
         if not q.is_cuda or q.shape[-2]*k.shape[-2] <= 2_000_000:
