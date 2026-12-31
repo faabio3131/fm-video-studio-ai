@@ -1,0 +1,14 @@
+# Ketverso — motor híbrido de custo zero
+- Perfil `Config(canal="ketverso")`: 16:9, 832×480 nativo; 1080p Lanczos no fim, sem alegar detalhe nativo.
+- Protagonista original Ket (cabelo preto com mecha ciano, moletom laranja-âmbar), cenários/roteiros inéditos. T2V **não garante** identidade exata: revisão humana obrigatória, substituir clipe não aprovado por um hero pré-gerado aprovado. Não usar personagens da referência.
+- `generate_scenes(ep, workdir, motor="miko_2d_hibrido")`: hero apenas abertura 0–24s ou clímax assinalado, 3–4s, 4–6 por episódio ≥32s; pilotos curtos podem conter menos. Demais cenas usam assets autorais em camadas, sem Ken Burns. Cenas 2–5s na abertura; miolo 3–5s. Assets relativos ao workdir:
+```json
+{"cena_id":"cena-02","duracao_segundos":4,"hero_ia":false,"camadas":{"cenario":"assets/cidade.png","poses":[{"arquivo":"assets/ket-neutro.png","inicio_segundos":0},{"arquivo":"assets/ket-assustado.webp","inicio_segundos":2}],"medidor":{"inicio_segundos":0,"fim_segundos":3.8,"alerta":true}}}
+```
+- Compor cenário, poses transparentes completas e HUD animado. O operador prepara biblioteca de poses/expressões originais; imagens estáticas com simples zoom não qualificam o perfil. A direção de atuação continua sob aprovação artística.
+- Hero pré-gerado: coloque MP4 nativo validado no mesmo workdir com nome cena_id.mp4; sem checkpoint anterior, o registro indica `pre-generated` e revisão pendente. Sem render neural para cenas false.
+- T4 14,56 GiB: FP16, sequential CPU offload e VAE tiling/slicing se disponíveis, limite do allocator 12 GiB; atenção eficiente explícita e fallback por blocos de **query** contra todos os keys. Se falhar, pare; não aumentar VRAM nem cobrar. Wan padrão, LTX alternativa experimental não homologada.
+- Notebook `notebooks/KETYVERSE_T4.ipynb`: piloto real isolado, 12 passos, 65 frames alinhados decodificados e cortados para 64, 16fps, 4 s. Mede tempo de inferência, pico PyTorch alocado/reservado, não toda a memória do sistema. Interromper sessão depois da coleta. Um teste técnico não prova qualidade Miko nem custo/tempo para 14 minutos.
+- Legendas: `build_ass(segments, path, vertical=False, canal="ketverso")` começa após 32s; falar e SFX continuam. Em caso de segmento cruzando a janela, manter somente palavras alinhadas após o gate.
+- Montagem: `assemble(clips, narration, out, formato="16:9", canal="ketverso", legenda=ass, sfx_events=[{"arquivo":"fx.wav","inicio_segundos":2.1,"volume":0.5}])`. Cortes secos mantêm relógio editorial; SFX autorais/licenciados com delay em ms, narração/trilha com ducking quando trilha fornecida, normalização final. Sem trilha protegida reproduzida ou baixada. Zero API paga, zero auto publicação.
+- Testes offline: `python -m unittest -v`. Checagem técnica GPU e aceite visual são gates distintos.

@@ -7,3 +7,5 @@
 - Whisper (OpenAI): código e pesos MIT.
 - FFmpeg: LGPL/GPL conforme build; uso como ferramenta externa é o caminho adotado.
 - Gemini camada gratuita: cotas e termos do Google AI Studio; conteúdo pode ser usado p/ melhoria do serviço no free tier — não enviar dado sensível.
+- Wan2.1-T2V-1.3B-Diffusers: model card Apache-2.0, revisão 0fad780a534b6463e45facd96134c9f345acfa5b. Fonte: https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers.
+- LTX alternativa experimental: revisão 8984fa25007f376c1a299016d0957a37a2f797bb, licença própria; verificar antes de qualquer monetização. Não converter clipes de referência nem reutilizar música de terceiros.

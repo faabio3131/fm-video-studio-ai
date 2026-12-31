@@ -1,4 +1,6 @@
 import json, os, pathlib, sys, tempfile, unittest
+from unittest.mock import Mock, patch
+import types, shutil, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from fm_video_studio.schema import validate_episode, total_duration
 from fm_video_studio.storyboard import build_storyboard
@@ -108,4 +110,103 @@ class TestModoCinemaZeroCusto(unittest.TestCase):
         self.assertIn("video_gen.generate_scenes",codigo)
         self.assertIn("assembly.assemble",codigo)
         self.assertNotIn("# video_gen.generate_scenes",codigo)
+class TestKetverso(unittest.TestCase):
+    def episode(self):
+        base={**EP["cenas"][0],"duracao_segundos":4}
+        return {"canal":"ketverso","episodio_id":"kv-001","titulo":"Mentes",
+                "cenas":[{**base,"cena_id":"a","hero_ia":True},
+                          {**base,"cena_id":"b","hero_ia":False,"camadas":{"cenario":"bg.png","poses":[{"arquivo":"pose.png","inicio_segundos":0}]}}]}
+    def test_profile_and_defaults(self):
+        from fm_video_studio.schema import episode_defaults
+        cfg=Config(canal="ketverso")
+        self.assertEqual((cfg.video_model,cfg.formato,cfg.resolucao_nativa,cfg.legenda_inicio_segundos),
+                         ("wan2.1-t2v-1.3b","16:9","480p",32.0))
+        self.assertTrue(cfg.character_lock)
+        self.assertEqual(validate_episode(self.episode()),[])
+        self.assertEqual(episode_defaults(self.episode())["resolucao"],"480p")
+        ep=self.episode(); ep["cenas"][0]["duracao_segundos"]=5
+        self.assertTrue(any("hero IA fora" in e for e in validate_episode(ep)))
+    def test_t4_model_dtype_offload(self):
+        from fm_video_studio.t4 import configure_t4_pipeline,frame_spec
+        pipe=Mock(); cls=Mock(); cls.from_pretrained.return_value=pipe
+        torch=Mock(); torch.float16=object(); torch.cuda.is_available.return_value=True
+        torch.cuda.get_device_properties.return_value.total_memory=int(14.56*1024**3)
+        with patch.dict(sys.modules,{"torch":torch,"diffusers":types.SimpleNamespace(WanPipeline=cls,LTXPipeline=cls)}):
+            self.assertIs(configure_t4_pipeline(),pipe)
+        args,kw=cls.from_pretrained.call_args
+        self.assertEqual(args[0],"Wan-AI/Wan2.1-T2V-1.3B-Diffusers")
+        self.assertIs(kw["torch_dtype"],torch.float16)
+        pipe.enable_sequential_cpu_offload.assert_called_once()
+        pipe.vae.enable_tiling.assert_called_once()
+        pipe.vae.enable_slicing.assert_called_once()
+        self.assertLess(torch.cuda.set_per_process_memory_fraction.call_args.args[0],1.)
+        self.assertEqual(frame_spec(4),(64,65))
+    def test_diffusers_keyword_sdpa_compatibility(self):
+        from fm_video_studio.t4 import bounded_attention
+        torch=types.ModuleType("torch"); nn=types.ModuleType("torch.nn")
+        functional=types.ModuleType("torch.nn.functional")
+        attention=types.ModuleType("torch.nn.attention")
+        torch.nn=nn; nn.functional=functional
+        original=Mock(return_value="attention-result")
+        functional.scaled_dot_product_attention=original
+        attention.SDPBackend=Mock(); attention.sdpa_kernel=Mock()
+        q=types.SimpleNamespace(is_cuda=False); k=object(); v=object()
+        fake={"torch":torch,"torch.nn":nn,"torch.nn.functional":functional,"torch.nn.attention":attention}
+        with patch.dict(sys.modules,fake):
+            with bounded_attention():
+                self.assertEqual(functional.scaled_dot_product_attention(query=q,key=k,value=v),"attention-result")
+                original.assert_called_once_with(q,k,v,attn_mask=None,dropout_p=0.0,is_causal=False,scale=None,enable_gqa=False)
+            self.assertIs(functional.scaled_dot_product_attention,original)
+    def test_hero_routing_and_resume(self):
+        def write(*args,**kw):
+            pathlib.Path(args[2]).write_bytes(b"test")
+            return {"peak_reserved_gib":1}
+        with tempfile.TemporaryDirectory() as d, patch("fm_video_studio.t4.configure_t4_pipeline") as pipe, patch("fm_video_studio.t4.render_t4",side_effect=write) as hero, patch("fm_video_studio.layers.render_layers",side_effect=write) as layers, patch("fm_video_studio.video_gen._valid_clip",return_value=True):
+            # Mocks prove routing only; actual FFmpeg smoke below.
+            generate_scenes(self.episode(),d,motor="miko_2d_hibrido")
+            pipe.assert_called_once(); hero.assert_called_once(); layers.assert_called_once()
+            generate_scenes(self.episode(),d,motor="miko_2d_hibrido")
+            hero.assert_called_once(); layers.assert_called_once()
+    def test_pre_generated_does_not_invoke_gpu(self):
+        ep=self.episode();ep["cenas"]=ep["cenas"][:1]
+        with tempfile.TemporaryDirectory() as d, patch("fm_video_studio.t4.configure_t4_pipeline") as gpu, patch("fm_video_studio.video_gen._valid_clip",return_value=True):
+            pathlib.Path(d,"a.mp4").write_bytes(b"test")
+            generate_scenes(ep,d,motor="miko_2d_hibrido")
+            gpu.assert_not_called()
+    def test_subtitles_gate_crossing(self):
+        segments=[{"start":0,"end":3,"text":"early"},{"start":31,"end":33,"text":"cross",
+          "words":[{"word":" early","start":31,"end":32},{"word":" late","start":32,"end":33}]}]
+        with tempfile.TemporaryDirectory() as d:
+            p=pathlib.Path(d,"caption.ass"); build_ass(segments,p,canal="ketverso")
+            text=p.read_text(); self.assertNotIn("early",text); self.assertIn("Dialogue: 0,0:00:32.00",text); self.assertIn("late",text)
+    def test_sfx_and_ducking(self):
+        cmd=build_command(["a.mp4"],"n.mp3","out.mp4",trilha="b.mp3",canal="ketverso",
+                          sfx_events=[{"arquivo":"fx.wav","inicio_segundos":1.25,"volume":0.5}])
+        f=cmd[cmd.index("-filter_complex")+1]
+        self.assertIn("[3:a]volume=0.5,adelay=1250:all=1[sfx0]",f)
+        self.assertIn("sidechaincompress",f)
+        self.assertIn("[baseaudio][sfx0]amix=inputs=2:duration=first:normalize=0[mixed]",f)
+        self.assertIn("[mixed]loudnorm=I=-14:TP=-1.5",f)
+        self.assertNotIn("xfade",f)
+        with self.assertRaises(ValueError):
+            build_command(["a.mp4"],"n.mp3","out.mp4",sfx_events=[{"arquivo":"a","inicio_segundos":-1,"volume":1}])
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"),"FFmpeg unavailable")
+    def test_real_layers_and_audio_mix(self):
+        from fm_video_studio.layers import render_layers
+        from fm_video_studio.video_gen import _valid_clip
+        from fm_video_studio.assembly import assemble
+        try: from PIL import Image,ImageDraw
+        except ImportError: self.skipTest("Pillow unavailable")
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d); Image.new("RGB",(832,480),"#26334d").save(root/"bg.png")
+            for idx,color in enumerate(("#e48931","#1ebec9")):
+                img=Image.new("RGBA",(240,300),(0,0,0,0)); draw=ImageDraw.Draw(img); draw.ellipse((40,10,160,130),fill=color); draw.rectangle((65,120,140,270),fill=color); img.save(root/f"p{idx}.png")
+            layer={"cenario":"bg.png","poses":[{"arquivo":"p0.png","inicio_segundos":0},{"arquivo":"p1.png","inicio_segundos":1}],"medidor":{"inicio_segundos":0,"fim_segundos":2,"alerta":True}}
+            clip=root/"scene.mp4"; render_layers(root,layer,clip,2)
+            self.assertTrue(_valid_clip(clip,2,(832,480)))
+            for name,duration in (("n",2),("bg",2),("fx",0.1)):
+                subprocess.run(["ffmpeg","-loglevel","error","-y","-f","lavfi","-i","sine=frequency=311:sample_rate=48000","-t",str(duration),str(root/f"{name}.wav")],check=True)
+            out=root/"final.mp4"
+            assemble([str(clip)],str(root/"n.wav"),str(out),formato="16:9",export="720p",canal="ketverso",trilha=str(root/"bg.wav"),sfx_events=[{"arquivo":str(root/"fx.wav"),"inicio_segundos":1,"volume":0.5}])
+            self.assertTrue(_valid_clip(out,2,(1280,720)))
 if __name__=="__main__": unittest.main()
