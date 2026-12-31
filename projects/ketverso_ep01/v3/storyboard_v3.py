@@ -1,0 +1,25 @@
+"""Episode-specific visual beat list, ordered to the existing narration."""
+# scene:action:subject : shot variants and unique actions, no camera motion.
+PLAN={
+1:"float:gravity:wide street:rain:storm room:child:eye room:child:hand room:clock:face room:cup:lift street:power:off street:car:lift float:car:sky room:child:close science:grid:bend float:car:hold room:child:head",
+2:"courtyard:ket:calm courtyard:crowd:wide monitor:count:499 bedroom:clock:alarm corridor:dumbbell:drop monitor:money:80 corridor:director:point monitor:money:200 courtyard:parcel:deliver bedroom:phone:ring monitor:money:150 desk:contract:close",
+3:"monitor:contract:close street:truck:drive courtyard:guard:thermos bakery:coffee:pour desk:clock:time science:receptor:binding science:brain:alert science:coffee:half bakery:cup:two bedroom:clock:night monitor:gauge:16",
+4:"monitor:screen:16 monitor:gauge:16 science:heart:beat science:brain:wave desk:sensor:pulse science:waves:wall monitor:screen:scan desk:socket:pulse monitor:gauge:14 monitor:gauge:10 monitor:gauge:6 monitor:gauge:4",
+5:"courtyard:ket:tired room:adult:yawn monitor:gauge:8 hero05:clip:drill hero05:clip:drill room:ket:tired room:cup:water monitor:gauge:15 monitor:contract:log",
+6:"bedroom:ket:tired bedroom:clock:night science:brain:cycle science:gauge:20 science:brain:rem science:neuron:alert science:gauge:60 bedroom:ket:suspect room:ket:tired monitor:gauge:13",
+7:"street:lamp:blue bedroom:ket:tired street:lamp:blue science:spectrum:blue science:brain:melatonin room:curtain:close street:lamp:beam courtyard:parcel:drop corridor:parcel:move monitor:screen:scan",
+8:"courtyard:ket:suspect bakery:worker:talk courtyard:guard:walk corridor:director:talk science:count:250 science:count:200 courtyard:crowd:wide monitor:count:499 monitor:count:1",
+9:"street:rain:storm street:power:off monitor:screen:off bedroom:clock:off street:lamp:off bedroom:ket:tired monitor:gauge:7 monitor:gauge:4 monitor:operator:shock monitor:cup:lift",
+10:"monitor:button:press street:power:on corridor:alarm:flash bedroom:phone:ring corridor:dog:run room:ket:tired monitor:cup:fall monitor:gauge:18 corridor:ket:suspect corridor:crowd:wide desk:notebook:open desk:ket:suspect",
+11:"desk:notebook:open bakery:worker:talk bakery:coffee:steam street:car:drive courtyard:ket:tired courtyard:guard:look corridor:crowd:wide corridor:drill:quiet room:ket:suspect monitor:screen:watch",
+12:"room:ket:suspect room:curtain:close room:ket:calm room:cup:smell monitor:operator:shock monitor:director:look monitor:screen:scan monitor:button:press",
+13:"courtyard:guard:look courtyard:thermos:away bakery:machine:cover bakery:cup:tea corridor:worker:talk science:count:499 bakery:cup:away room:ket:calm room:cup:water corridor:doors:open",
+14:"bedroom:ket:tired monitor:gauge:4 science:brain:wave science:brain:cycle desk:ket:suspect desk:notebook:open desk:clock:night hero14:clip:pen hero14:clip:pen desk:pen:lift monitor:gauge:14 desk:ket:power",
+15:"desk:ket:power science:grid:bend desk:pen:lift monitor:gauge:15 science:building:scan corridor:doors:open monitor:screen:scan science:waves:wall desk:contract:close monitor:operator:talk monitor:cup:tea",
+16:"corridor:clock:night corridor:doors:open corridor:ket:power corridor:doors:slide monitor:gauge:15 monitor:screen:watch monitor:operator:shock monitor:ket:calm monitor:director:look monitor:money:question",
+17:"monitor:operator:shock monitor:button:press corridor:doors:close gate:lamp:flash gate:crowd:wide gate:car:drive science:waves:sound gate:lamp:beam gate:ket:power science:grid:bend monitor:gauge:15",
+18:"gate:ket:power gate:car:drive science:waves:sound hero18:clip:gate hero18:clip:gate gate:car:lift gate:ket:power courtyard:guard:shock courtyard:crowd:wide gate:car:hold",
+19:"gate:director:talk gate:ket:suspect gate:director:talk room:child:eye float:gravity:wide science:grid:bend gate:director:look courtyard:crowd:wide courtyard:guard:thermos gate:car:lower gate:ket:calm",
+20:"gate:backpack:move gate:ket:calm gate:lamp:amber gate:phone:ping desk:phone:ping science:count:7 science:grid:bend gate:ket:calm gate:phone:away",
+21:"courtyard:crowd:wide room:ket:calm gate:ket:suspect gate:ket:power",
+}

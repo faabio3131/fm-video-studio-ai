@@ -1,0 +1,489 @@
+{
+  "projeto": "KetVerso EP01",
+  "canal": "@KetVersoOficial",
+  "branch_sugerida": "feat/ketverso-ep01",
+  "publicacao_automatica_youtube": false,
+  "perfil_estudio": {
+    "profile": "ketverso",
+    "motor_render": "miko_2d_hibrido",
+    "resolucao": "1920x1080",
+    "fps": 30,
+    "tts_engine": "edge-tts",
+    "tts_voice": "pt-BR-AntonioNeural",
+    "legenda_inicio_segundos": 32.0,
+    "cortes_abertura_segundos": 2.5,
+    "cortes_corpo_segundos": 5.0,
+    "custo_api_paga_brl": 0.0,
+    "character_lock": "Young Brazilian male anime-cartoon protagonist (22 years old), bold black ink outlines, vibrant 2D cel-shading, messy jet-black hair with electric cyan-blue front streak, amber-orange zip hoodie with charcoal collar, dark navy pants."
+  },
+  "assets_pacotes": {
+    "cenas_zip": "kit-ep01-ketverso-cenas.zip",
+    "poses_zip": "kit-ket-poses-transparentes.zip",
+    "capa_oficial": "00_capa_ep01_ketverso.jpg",
+    "clipes_herois_pregerados": {
+      "hero_01_furadeira": "clip_hero_01_vizinho_furadeira_10s.mp4",
+      "hero_02_microsono_caneta": "clip_hero_02_microsono_lucido_10s.mp4",
+      "hero_03_climax_portao": "clip_hero_03_climax_portao_10s.mp4"
+    }
+  },
+  "seo": {
+    "titulo_a": "E Se Todo Mundo Fosse Pago em SEGREDO Para Nunca Te Deixar DORMIR?",
+    "titulo_b": "E Se 500 Pessoas Fossem Pagas em SEGREDO Para Te Manter ACORDADO?",
+    "descricao_abertura": "Da última vez que você dormiu oito horas seguidas, seis quarteirões inteiros flutuaram no ar. Hoje, quinhentas pessoas moram no seu condomínio — e 499 são pagas em segredo para nunca deixar você entrar em sono profundo.",
+    "comentario_fixado": "Qual barulho ou truque dos vizinhos ia te fazer descobrir a farsa primeiro? 👇"
+  },
+  "capitulos": [
+    {
+      "capitulo": 1,
+      "timestamp_alvo": "00:00",
+      "titulo": "A última vez que você sonhou",
+      "tts_rate": "+6%",
+      "legenda_ativa": false,
+      "modo_visual": "abertura_miko_cortes_rapidos",
+      "asset_fundo": "01_cena_00m00s_bairro_flutuando.jpg",
+      "asset_hero_video": "clip_hero_03_climax_portao_10s.mp4",
+      "asset_hero_uso": "flash_teaser_3s_no_inicio_antes_do_corte_para_bairro_flutuando",
+      "ket_sprite": null,
+      "eeg_hz": 3.2,
+      "sfx_events": [
+        {
+          "offset_s": 0.0,
+          "sfx": "clock_tick_loop",
+          "volume": 0.35
+        },
+        {
+          "offset_s": 4.0,
+          "sfx": "sub_bass_riser",
+          "volume": 0.6
+        },
+        {
+          "offset_s": 14.0,
+          "sfx": "gravity_whoosh_deep",
+          "volume": 0.7
+        }
+      ],
+      "narracao": "Você tem doze anos. Está chovendo lá fora, você fecha os olhos no sofá da sala e dorme fundo pela primeira vez na semana. Primeiro, o relógio da parede para de andar. Depois, a gravidade na sala vira de lado. Em quarenta segundos, seis quarteirões inteiros acordam flutuando a três metros do asfalto — exatamente como você estava sonhando. Uma criança. Um sonho profundo. Um bairro inteiro redesenhado no ar. Essa foi a última vez que alguém deixou você dormir oito horas seguidas."
+    },
+    {
+      "capitulo": 2,
+      "timestamp_alvo": "00:32",
+      "titulo": "O condomínio que nunca dorme",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "02_cena_00m35s_condominio_aurora.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 16.0,
+      "sfx_events": [
+        {
+          "offset_s": 0.5,
+          "sfx": "morning_city_ambience",
+          "volume": 0.25
+        },
+        {
+          "offset_s": 18.0,
+          "sfx": "cash_register_subtle",
+          "volume": 0.4
+        }
+      ],
+      "narracao": "Dez anos depois, você mora no Residencial Aurora: o condomínio mais animado — e mais barulhento — do Brasil. Quinhentas pessoas moram aqui dentro. Quatrocentas e noventa e nove estão trabalhando. E o trabalho delas é garantir que você nunca passe de três horas seguidas de sono. O vizinho de cima recebe oitenta reais toda vez que derruba um haltere às três da manhã. A síndica ganha duzentos reais por cada reunião de emergência no corredor. O motoboy que erra o seu interfone às quatro e quinze ganha cento e cinquenta — e ainda recebe adicional noturno. Você acha que deu azar no aluguel. Na verdade, você é o único morador que não assinou contrato de sigilo."
+    },
+    {
+      "capitulo": 3,
+      "timestamp_alvo": "01:12",
+      "titulo": "O roteiro do seu cansaço",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "02_cena_00m35s_condominio_aurora.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 15.8,
+      "sfx_events": [
+        {
+          "offset_s": 6.0,
+          "sfx": "coffee_pour_cup",
+          "volume": 0.4
+        }
+      ],
+      "narracao": "O seu dia inteiro foi impresso ontem à noite numa sala sem janelas no subsolo do Bloco C. Às sete da manhã: caminhão de lixo na frente da sua janela. Às dez e meia: o porteiro te oferece um café coado na hora — sobrou da guarita, Ket, toma aí. Existe um motivo científico para aquele café chegar exatamente às dez e meia. A cafeína não cria energia: ela ocupa os receptores de adenosina no seu cérebro, a molécula que avisa o corpo que já passou da hora de apagar. A meia-vida da cafeína gira em torno de cinco horas. Um copo às dez e meia, outro às três da tarde, e o seu cérebro continua travado em estado de alerta até a madrugada. Tudo medido no miligrama."
+    },
+    {
+      "capitulo": 4,
+      "timestamp_alvo": "01:55",
+      "titulo": "O número na parede",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "hud_ondas_cerebrais",
+      "asset_fundo": "03_cena_01m55s_sala_controle_16hz.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": null,
+      "eeg_hz": 16.0,
+      "sfx_events": [
+        {
+          "offset_s": 1.0,
+          "sfx": "eeg_monitor_beep",
+          "volume": 0.45
+        },
+        {
+          "offset_s": 28.0,
+          "sfx": "alert_yellow_ping",
+          "volume": 0.45
+        },
+        {
+          "offset_s": 36.0,
+          "sfx": "alert_red_pulse",
+          "volume": 0.55
+        }
+      ],
+      "narracao": "Na sala de controle do subsolo, existe um telão enorme com um único número em verde: 16 hertz. Não é o seu batimento cardíaco. São as suas ondas cerebrais. Você não usa nenhum capacete nem fio na cabeça — porque hoje já existe tecnologia real, desenvolvida em laboratórios como o MIT, capaz de medir respiração, pulso e estágios do sono à distância usando ondas de rádio de baixa potência que atravessam paredes. No Residencial Aurora, cada tomada do seu apartamento esconde um sensor desses. Acima de catorze hertz, você está acordado: todo mundo respira aliviado. Em dez hertz, o sinal fica amarelo. Em seis hertz, o alarme toca no ponto eletrônico de quatrocentas e noventa e nove pessoas. E abaixo de quatro hertz — sono profundo — a linha fica vermelha."
+    },
+    {
+      "capitulo": 5,
+      "timestamp_alvo": "02:40",
+      "titulo": "A tarde da furadeira",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "hero_video_pregerado",
+      "asset_fundo": "04_cena_02m45s_vizinho_furadeira.jpg",
+      "asset_hero_video": "clip_hero_01_vizinho_furadeira_10s.mp4",
+      "ket_sprite": "webp/ket_02_cansado_bocejando.webp",
+      "eeg_hz": 8.4,
+      "sfx_events": [
+        {
+          "offset_s": 5.0,
+          "sfx": "eeg_drop_warning",
+          "volume": 0.5
+        },
+        {
+          "offset_s": 11.0,
+          "sfx": "power_drill_concrete",
+          "volume": 0.65
+        }
+      ],
+      "narracao": "Na terça-feira, você chega do trabalho exausto. Senta no sofá. Só cinco minutos de olho fechado. No subsolo, o número cai: 12... 10... 8,4 hertz. Ele fechou o olho! Liga o 402! Dois segundos depois, uma furadeira de impacto rasga a parede acima da sua cabeça. No apartamento 402, um ator de macacão azul fura a mesma tábua de madeira pela quadragésima vez na semana — a parede mesmo não tem um furo sequer. Você abre os olhos, suspira, xinga baixo e levanta para pegar água. O telão volta para 15 hertz. No subsolo, alguém anota no relatório: ocorrência contida em 3,2 segundos."
+    },
+    {
+      "capitulo": 6,
+      "timestamp_alvo": "03:22",
+      "titulo": "A ciência da sua irritação",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "04_cena_02m45s_vizinho_furadeira.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_02_cansado_bocejando.webp",
+      "eeg_hz": 13.5,
+      "sfx_events": [],
+      "narracao": "Você se pergunta por que quase não consegue dormir direito há anos, mas nunca morre de exaustão. Porque eles deixam você dormir — em fatias de vinte minutos, o tempo exato de um cochilo leve que impede o colapso físico sem jamais deixar o cérebro entrar no sono REM profundo. Estudos reais de neurociência mostram que, depois de uma única noite mal dormida, o centro emocional do cérebro — a amígdala — fica até sessenta por cento mais reativo. Você fica impaciente, desconfiado, cansado. Mas cansado e acordado ainda é seguro. Dormindo fundo, você é imprevisível."
+    },
+    {
+      "capitulo": 7,
+      "timestamp_alvo": "04:05",
+      "titulo": "A luz que nunca apaga",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "01_cena_00m00s_bairro_flutuando.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_03_desconfiado_analisando.webp",
+      "eeg_hz": 14.8,
+      "sfx_events": [
+        {
+          "offset_s": 3.0,
+          "sfx": "fluorescent_hum_subtle",
+          "volume": 0.3
+        }
+      ],
+      "narracao": "Você já reparou que o poste em frente à sua janela nunca queima? E que a luz dele tem um tom branco-azulado forte demais para uma rua residencial? Não é economia da prefeitura. A luz azul, na faixa próxima de 480 nanômetros, é o freio biológico mais potente da melatonina — o hormônio que avisa o cérebro que já é noite. Enquanto você tenta fechar a cortina, o poste mantém a sua retina convencida de que ainda são duas da tarde. E quando você compra uma cortina blackout na internet? O entregador extravia o pacote três vezes seguidas."
+    },
+    {
+      "capitulo": 8,
+      "timestamp_alvo": "04:48",
+      "titulo": "O único lugar parecido no mundo real",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "02_cena_00m35s_condominio_aurora.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 15.2,
+      "sfx_events": [],
+      "narracao": "Parece paranoia de filme, mas existe no mundo real um lugar que funciona com uma lógica parecida: De Hogeweyk, na Holanda. É uma vila inteira construída para moradores com demência severa, onde o caixa do mercado, o garçom e o jardineiro são, na verdade, cuidadores treinados mantendo um ambiente controlado o dia inteiro. Lá são cerca de duzentos e cinquenta funcionários para menos de duzentos moradores. No Residencial Aurora, são quatrocentas e noventa e nove pessoas — para um único morador: você."
+    },
+    {
+      "capitulo": 9,
+      "timestamp_alvo": "05:28",
+      "titulo": "O apagão de quatro segundos",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "hud_ondas_cerebrais",
+      "asset_fundo": "03_cena_01m55s_sala_controle_16hz.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": null,
+      "eeg_hz": 4.1,
+      "sfx_events": [
+        {
+          "offset_s": 2.0,
+          "sfx": "thunder_power_down",
+          "volume": 0.7
+        },
+        {
+          "offset_s": 18.0,
+          "sfx": "eeg_critical_drop",
+          "volume": 0.65
+        }
+      ],
+      "narracao": "Na sexta-feira chove forte. Um raio cai de verdade fora do condomínio e derruba o transformador da rua. O gerador do subsolo demora quatro segundos para entrar. Quatro segundos sem furadeira. Sem poste azul. Sem rádio do vizinho. Você está deitado na cama. O silêncio é tão absoluto que o seu cérebro desliga num segundo. No monitor de emergência a bateria, o número despenca: 7... 5... 4,1 hertz. Na sala de controle, o diretor não grita. Ele só olha para a xícara de café na mesa — que começa a subir dois centímetros no ar."
+    },
+    {
+      "capitulo": 10,
+      "timestamp_alvo": "06:08",
+      "titulo": "Protocolo Quatro",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "03_cena_01m55s_sala_controle_16hz.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_03_desconfiado_analisando.webp",
+      "eeg_hz": 18.0,
+      "sfx_events": [
+        {
+          "offset_s": 2.0,
+          "sfx": "generator_boom",
+          "volume": 0.65
+        },
+        {
+          "offset_s": 4.5,
+          "sfx": "fire_alarm_bell",
+          "volume": 0.6
+        },
+        {
+          "offset_s": 14.0,
+          "sfx": "ceramic_cup_shatter",
+          "volume": 0.55
+        }
+      ],
+      "narracao": "Protocolo Quatro! Agora! O gerador entra com um estrondo. No mesmo segundo, o alarme de incêndio do seu andar dispara, o interfone toca sem parar e três cachorros são soltos no corredor correndo atrás de um osso de borracha. Você pula da cama assustado. A xícara na sala de controle cai de volta na mesa e quebra ao meio. 18 hertz. Você abre a porta do apartamento de camiseta, olha o corredor cheio de vizinhos sorrindo sem graça — alarme falso, Ket, queimaram pipoca no 304! — e fecha a porta. Só que dessa vez você olha para o chão do seu quarto. O seu caderno, que estava fechado na escrivaninha, caiu aberto no meio do tapete. E não tinha vento nenhum."
+    },
+    {
+      "capitulo": 11,
+      "timestamp_alvo": "06:52",
+      "titulo": "As pistas que ninguém vê",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "02_cena_00m35s_condominio_aurora.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_03_desconfiado_analisando.webp",
+      "eeg_hz": 15.0,
+      "sfx_events": [],
+      "narracao": "Depois daquela noite, você para de ignorar o óbvio. Você começa a observar como quem monta um quebra-cabeça. A padaria da esquina nunca fica sem pão quente — mesmo às onze da noite. O mesmo carro prata passa na frente do portão exatamente quando você boceja na varanda. Em três anos morando ali, nenhum vizinho nunca se mudou, nenhum bebê nasceu no prédio e ninguém nunca reclamou do barulho do 402 — exceto você. O prédio inteiro só faz barulho quando você está em casa."
+    },
+    {
+      "capitulo": 12,
+      "timestamp_alvo": "07:36",
+      "titulo": "O teste da mentira",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "03_cena_01m55s_sala_controle_16hz.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 14.9,
+      "sfx_events": [
+        {
+          "offset_s": 16.0,
+          "sfx": "dramatic_tension_hit",
+          "volume": 0.5
+        }
+      ],
+      "narracao": "Suspeitar não prova nada. Você precisa de um teste que só funciona se alguém estiver te ouvindo quando você está sozinho. Na segunda-feira à noite, você fecha todas as janelas, olha para a parede da sala e diz em voz alta — mentindo na cara dura: Nossa... nada me dá mais sono do que cheiro de café. Só de sentir o cheiro eu apago na hora. Na sala de controle, dois operadores congelam olhando um para o outro. Ele bebe três xícaras por dia! E se for um teste? O protocolo não pergunta o porquê. Protocolo Sete."
+    },
+    {
+      "capitulo": 13,
+      "timestamp_alvo": "08:18",
+      "titulo": "Oito horas sem café",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "05_cena_08m20s_teste_do_cafe.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": null,
+      "eeg_hz": 15.5,
+      "sfx_events": [
+        {
+          "offset_s": 8.0,
+          "sfx": "comedy_sting_subtle",
+          "volume": 0.4
+        }
+      ],
+      "narracao": "Na terça-feira às sete da manhã, você desce para a portaria. A garrafa térmica do porteiro sumiu. Na padaria da esquina, a máquina de espresso está coberta com um pano branco e uma placa improvisada escrita à mão: Hoje só chá de hortelã e guaraná natural. Até o vizinho do corredor trocou a caneca de café por um copo de energético. Em menos de oito horas, quinhentas pessoas apagaram o café da face do bairro porque você inventou uma mentira para uma parede vazia. Você sorri de canto, pega um copo de água e volta para o elevador. Agora você tem certeza. E eles não sabem que você sabe."
+    },
+    {
+      "capitulo": 14,
+      "timestamp_alvo": "09:02",
+      "titulo": "O segredo do sono lúcido",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "hero_video_pregerado",
+      "asset_fundo": "06_cena_09m40s_microsono_lucido.jpg",
+      "asset_hero_video": "clip_hero_02_microsono_lucido_10s.mp4",
+      "ket_sprite": "webp/ket_04_poder_ciano_ativo.webp",
+      "eeg_hz": 14.2,
+      "sfx_events": [
+        {
+          "offset_s": 22.0,
+          "sfx": "eeg_green_steady",
+          "volume": 0.35
+        },
+        {
+          "offset_s": 34.0,
+          "sfx": "cyan_levitation_chime",
+          "volume": 0.55
+        }
+      ],
+      "narracao": "Se você tentar dormir à força, o sensor lê a queda de frequência e o prédio inteiro explode em barulho antes de você chegar em quatro hertz. Então você estuda o único jeito de vencer um radar cerebral: enganar a própria onda. Você descobre sobre os micro-sonos e o estado liminar — a fronteira entre estar acordado e sonhando, onde a mente mantém atividade elétrica alta parecida com a vigília, mas já acessa a criatividade do sonho. Durante sete noites, você treina sentado na cadeira da escrivaninha, de olhos abertos, olhando para a tela do computador. No telão do subsolo, o seu sinal crava em 14,2 hertz — zona verde perfeita. Melhor semana em cinco anos, comemora o operador. Ele não faz ideia de que, na sétima noite, você acabou de fazer uma caneta flutuar três centímetros acima do teclado — sem fechar os olhos uma única vez."
+    },
+    {
+      "capitulo": 15,
+      "timestamp_alvo": "09:54",
+      "titulo": "O mapa do subsolo",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "06_cena_09m40s_microsono_lucido.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_04_poder_ciano_ativo.webp",
+      "eeg_hz": 15.0,
+      "sfx_events": [
+        {
+          "offset_s": 14.0,
+          "sfx": "sonar_pulse_deep",
+          "volume": 0.45
+        }
+      ],
+      "narracao": "Acordado e no controle, você testa o alcance. Não é raiva, não é explosão: o que você fazia dormindo era dobrar a geometria do espaço ao redor — como se o mundo físico obedecesse às regras elásticas de um sonho. Na décima noite, ainda marcando 15 hertz no monitor, você estende a percepção pelo piso do seu apartamento. Abaixo da garagem existe um andar que não aparece no botão do elevador. Duzentas telas acesas. Cabos saindo de cada apartamento. Um arquivo com o seu nome na capa. E uma única pessoa acordada na sala de controle tomando chá de hortelã."
+    },
+    {
+      "capitulo": 16,
+      "timestamp_alvo": "10:42",
+      "titulo": "A porta sem número",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "03_cena_01m55s_sala_controle_16hz.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 15.4,
+      "sfx_events": [
+        {
+          "offset_s": 6.0,
+          "sfx": "metal_door_slide_quiet",
+          "volume": 0.45
+        }
+      ],
+      "narracao": "Às duas da manhã de sábado, você pega o elevador de serviço, força a parada entre o subsolo 2 e o poço e abre a porta de aço com a ponta dos dedos — sem fazer um único barulho. A sirene não toca porque o seu monitor continua em 15,4 hertz. Você entra na sala de controle silencioso. Quatrocentos monitores mostram a sua vida de todos os ângulos: a sala, a varanda, a padaria, a tábua furada do 402. O operador vira a cadeira devagar e congela ao ver você parado ali. Calma, você diz, com o mesmo sorriso tranquilo de sempre. Eu só quero saber quem está pagando o aluguel de todo mundo."
+    },
+    {
+      "capitulo": 17,
+      "timestamp_alvo": "11:25",
+      "titulo": "O protocolo de contenção",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "07_cena_climax_portao.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": null,
+      "eeg_hz": 15.6,
+      "sfx_events": [
+        {
+          "offset_s": 3.0,
+          "sfx": "red_button_lockdown",
+          "volume": 0.65
+        },
+        {
+          "offset_s": 18.0,
+          "sfx": "lrad_acoustic_pulse",
+          "volume": 0.55
+        }
+      ],
+      "narracao": "O operador não responde — ele aperta um botão vermelho embaixo da mesa. Em três segundos, as portas blindadas do condomínio se fecham. Lá fora, o bairro silencioso que cercava o Residencial Aurora acende dezenas de holofotes. Não eram vizinhos. Era uma equipe tática treinada há dez anos para o dia em que você atravessasse o portão. Canhões acústicos de longo alcance — os mesmos LRAD usados no mundo real para dispersão — apontam para o prédio inteiro, emitindo um pulso de som para impedir qualquer chance de você fechar os olhos. Mas eles cometeram um erro fatal de cálculo: acharam que você precisava dormir para usar o que tem."
+    },
+    {
+      "capitulo": 18,
+      "timestamp_alvo": "12:12",
+      "titulo": "Acordado no meio do caos",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "hero_video_pregerado",
+      "asset_fundo": "07_cena_climax_portao.jpg",
+      "asset_hero_video": "clip_hero_03_climax_portao_10s.mp4",
+      "ket_sprite": "webp/ket_04_poder_ciano_ativo.webp",
+      "eeg_hz": 15.8,
+      "sfx_events": [
+        {
+          "offset_s": 14.0,
+          "sfx": "heavy_trucks_levitate_bass",
+          "volume": 0.7
+        }
+      ],
+      "narracao": "Você sai pelo portão principal caminhando devagar. O som dos canhões acústicos sacode os vidros dos carros, mas a dois metros do seu corpo o ar simplesmente dobra — como se o barulho batesse numa almofada invisível e morresse em silêncio absoluto. O muro do condomínio estremece quando os veículos blindados avançam. Você levanta uma mão, calmo. Os pneus giram em falso a cinco centímetros do asfalto. Ninguém se machuca. Nenhum vidro estoura. Os quatrocentos e noventa e nove moradores — o porteiro, a síndica, o cara da furadeira — saem correndo das janelas para olhar você segurando um comboio inteiro no ar, totalmente acordado."
+    },
+    {
+      "capitulo": 19,
+      "timestamp_alvo": "12:58",
+      "titulo": "A verdade da diretora",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "07_cena_climax_portao.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 14.5,
+      "sfx_events": [
+        {
+          "offset_s": 30.0,
+          "sfx": "trucks_land_soft_thud",
+          "volume": 0.5
+        }
+      ],
+      "narracao": "Uma mulher de casaco escuro atravessa o cordão de segurança sozinha e para na sua frente. É a síndica — a mulher que cobrou reunião de condomínio por dez anos. Nós nunca quisemos prender você, Ket, ela diz, sem esconder o cansaço nos olhos. Aos doze anos, quando você sonhou, seis quarteirões viraram um labirinto impossível. Ninguém soube como acordar você sem piorar tudo. Então criamos o único lugar onde você poderia viver uma vida normal... enquanto estivesse acordado. Você olha para os moradores atrás dela. Alguns abaixam o olhar. O porteiro segura a garrafa de café de volta na mão, sem jeito. Eu sei, você responde, baixando os veículos suavemente até o chão. E já deu para descansar do barulho."
+    },
+    {
+      "capitulo": 20,
+      "timestamp_alvo": "13:42",
+      "titulo": "A primeira noite real",
+      "tts_rate": "+0%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "01_cena_00m00s_bairro_flutuando.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 14.0,
+      "sfx_events": [
+        {
+          "offset_s": 13.0,
+          "sfx": "smartphone_notification_ping",
+          "volume": 0.65
+        }
+      ],
+      "narracao": "Você pega a sua mochila e atravessa o portão aberto pela primeira vez em dez anos. Pela primeira vez, o vento é frio e imprevisível. Os postes da estrada têm luz amarela comum. O seu celular, livre do bloqueador do condomínio, recebe uma única mensagem de um número desconhecido: Achamos que você nunca ia sair daquele prédio. Existem outros sete no Brasil que também não podem dormir. Quando quiser saber o que acontece se todos sonharem juntos... responde. Você olha para a tela, sorri de canto e guarda o celular no bolso."
+    },
+    {
+      "capitulo": 21,
+      "timestamp_alvo": "14:18",
+      "titulo": "Fechamento + Gancho de Comentário",
+      "tts_rate": "+6%",
+      "legenda_ativa": true,
+      "modo_visual": "cena_2d_hibrida",
+      "asset_fundo": "02_cena_00m35s_condominio_aurora.jpg",
+      "asset_hero_video": null,
+      "ket_sprite": "webp/ket_01_calmo_explicando.webp",
+      "eeg_hz": 16.0,
+      "sfx_events": [],
+      "narracao": "Se quinhentas pessoas fossem pagas em segredo para nunca deixar você dormir, qual barulho ou truque ia te fazer descobrir a farsa primeiro? Conta aqui nos comentários — e se inscreve no KetVerso porque a continuação dessa história já está saindo."
+    }
+  ]
+}
