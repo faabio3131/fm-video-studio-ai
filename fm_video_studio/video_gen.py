@@ -15,7 +15,8 @@ import json, pathlib, subprocess, time
 MODELS = {"wan2.2-ti2v-5b": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
           "ltx-video": "Lightricks/LTX-Video"}
 MOTOR_PADRAO = "kenburns"
-MOTORES = ("kenburns", "hibrido_abertura_ia")
+MOTORES = ("kenburns", "hibrido_abertura_ia", "miko_2d_hibrido")
+MODELS["wan2.1-t2v-1.3b"] = "Wan-AI/Wan2.1-T2V-1.3B-Diffusers"
 SIZES = {("9:16", "1080p"): (1080, 1920), ("16:9", "1080p"): (1920, 1080),
          ("9:16", "720p"): (720, 1280), ("16:9", "720p"): (1280, 720)}
 MOVIMENTOS = ("zoom_in", "zoom_out", "pan_direita", "pan_esquerda")
@@ -110,7 +111,10 @@ def generate_scenes(ep, workdir, cfg=None, model=None, motor=MOTOR_PADRAO,
     motor="hibrido_abertura_ia": cena 1 pode vir de Wan/LTX se
     usar_clipe_ia_abertura=True. image_generator injetável p/ testes."""
     from .config import Config
-    cfg = cfg or Config()
+    cfg = cfg or Config(canal=ep.get("canal","mudanca_de_vida_hoje"))
+    if motor == "miko_2d_hibrido":
+        return generate_miko_scenes(ep,workdir,cfg,model)
+
     if motor not in MOTORES:
         raise ValueError(f"motor desconhecido: {motor} (use {MOTORES})")
     formato = ep.get("formato", "9:16")
@@ -134,4 +138,58 @@ def generate_scenes(ep, workdir, cfg=None, model=None, motor=MOTOR_PADRAO,
                                    resolucao, movimento_da_cena(i))
             segundos = time.time() - t0
         ck.mark(cena["cena_id"], segundos)
+    return outputs
+
+
+def _valid_clip(path, seconds, size):
+    try:
+        info=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(path)]))
+        v=next(x for x in info["streams"] if x["codec_type"]=="video")
+        return (v["width"],v["height"])==size and abs(float(info["format"]["duration"])-seconds)<0.15
+    except (OSError,ValueError,KeyError,StopIteration,subprocess.CalledProcessError): return False
+
+def generate_miko_scenes(ep,workdir,cfg,model=None):
+    from .schema import episode_defaults,validate_episode
+    from .config import KET_CHARACTER
+    from .layers import render_layers
+    from .t4 import configure_t4_pipeline,render_t4,DEFAULT_T4,MODELS_T4
+    ep=episode_defaults({**ep,"canal":"ketverso"})
+    errors=validate_episode(ep)
+    if errors: raise ValueError(errors)
+    selected=model or cfg.video_model
+    if selected not in MODELS_T4:
+        if model is not None: raise ValueError("Modelo não homologado para T4")
+        selected=DEFAULT_T4
+    w,h=(832,480) if ep["formato"]=="16:9" else (480,832)
+    ck=SceneCheckpoint(workdir); outputs=[]; pipe=None
+    for cena in ep["cenas"]:
+        cid=cena["cena_id"]; seconds=cena["duracao_segundos"]
+        out=ck.dir/f"{cid}.mp4"; outputs.append(str(out))
+        hero=cena.get("hero_ia",False)
+        record=ck.state["cenas"].get(cid,{})
+        # Unmarked hero clips may be pre-generated; non-hero clips require a matching checkpoint.
+        matching=ck.done(cid) and record.get("motor")=="miko_2d_hibrido" and record.get("hero_ia") is hero
+        imported=hero and not record
+        if out.exists() and _valid_clip(out,seconds,(w,h)) and (matching or imported):
+            if imported:
+                ck.mark(cid,0); ck.state["cenas"][cid].update(motor="miko_2d_hibrido",hero_ia=True,origin="pre-generated",review="PENDING_HUMAN_REVIEW")
+                ck.file.write_text(json.dumps(ck.state,ensure_ascii=False,indent=2))
+            continue
+        start=time.monotonic()
+        tmp=ck.dir/f"{cid}.partial.mp4"
+        try:
+            if hero:
+                if pipe is None: pipe=configure_t4_pipeline(selected,pathlib.Path("/tmp")/"fm-video-studio-models")
+                metrics=render_t4(pipe,KET_CHARACTER+" "+cena["prompt_visual"],tmp,seconds,selected,formato=ep["formato"])
+            else:
+                if not cena.get("camadas"): raise ValueError(f"{cid}: camadas obrigatórias; sem fallback Ken Burns")
+                render_layers(ck.dir,cena["camadas"],tmp,seconds,w,h)
+                metrics={}
+            if not _valid_clip(tmp,seconds,(w,h)): raise RuntimeError(f"{cid}: clipe fora do contrato")
+            tmp.replace(out)
+            ck.mark(cid,time.monotonic()-start)
+            ck.state["cenas"][cid].update(motor="miko_2d_hibrido",hero_ia=hero,metrics=metrics)
+            ck.file.write_text(json.dumps(ck.state,ensure_ascii=False,indent=2))
+        finally:
+            tmp.unlink(missing_ok=True)
     return outputs

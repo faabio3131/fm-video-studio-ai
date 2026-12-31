@@ -7,3 +7,5 @@
 - Não prometer viralização, enriquecimento ou resultado de saúde.
 - Gate sem evidência real = não aprovado. Não declarar capacidade não medida.
 - Não mexer em repos/infra de produção dos SaaS da FM; VPS de produção não renderiza sem autorização.
+- Exceção editorial exclusiva do perfil ketverso: identidade fixa de Ket; não repetir roteiros, imagens, figurinos secundários ou cenas completas. Sem copiar personagens/roteiros de referência.
+- Ketverso: motor miko_2d_hibrido, 480p nativo, hero IA 3–4s, máximo 6 por episódio, abertura sem legenda queimada por 32s. Exportar via Lanczos; sem simular certificação GPU.

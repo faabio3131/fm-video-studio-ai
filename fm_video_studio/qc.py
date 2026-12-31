@@ -7,7 +7,7 @@ def check_episode(ep,catalogo=None):
     if ep.get("titulo") in catalogo.get("titulos",[]): issues.append("título já usado (anti-duplicação)")
     for c in ep.get("cenas",[]):
         if c.get("prompt_visual") in catalogo.get("prompts",[]):
-            issues.append(f"{c['cena_id']}: imagem/personagem repetido de vídeo anterior")
+            issues.append(f"{c['cena_id']}: imagem/prompt repetido de vídeo anterior")
     return {"ok":not issues,"problemas":issues,"duracao_total_s":total_duration(ep)}
 def check_files(paths):
     return {p:pathlib.Path(p).exists() for p in paths}
